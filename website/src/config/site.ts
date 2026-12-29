@@ -5,7 +5,7 @@ const optionalEnv = (value: string | undefined): string | undefined => {
 
 export const siteConfig = {
   name: 'Engineering Maker Lab',
-  url: optionalEnv(import.meta.env.PUBLIC_SITE_URL) ?? 'https://engineeringmakerlab.example',
+  url: optionalEnv(import.meta.env.PUBLIC_SITE_URL) ?? 'https://engineeringmakerlab.com',
   integrations: {
     googleTagId: optionalEnv(import.meta.env.PUBLIC_GOOGLE_TAG_ID),
     affiliateClickTracking: optionalEnv(import.meta.env.PUBLIC_AFFILIATE_CLICK_TRACKING) === 'true',

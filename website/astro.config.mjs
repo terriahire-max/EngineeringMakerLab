@@ -8,7 +8,7 @@ import path from 'node:path';
 
 // https://astro.build/config
 const env = loadEnv(process.env.NODE_ENV ?? 'development', process.cwd(), '');
-const site = env.PUBLIC_SITE_URL?.trim() || 'https://engineeringmakerlab.example';
+const site = env.PUBLIC_SITE_URL?.trim() || 'https://engineeringmakerlab.com';
 const lastModifiedByPath = new Map();
 
 for (const collection of ['projects', 'tutorials', 'buying-guides']) {
