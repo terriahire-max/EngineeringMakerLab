@@ -2,6 +2,7 @@
 import PageLayout from '../../layouts/PageLayout.astro';
 import ProductGrid from '../../components/ProductGrid.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
+import Button from '../../components/design-system/Button.astro';
 import { products } from '../../data/products';
 
 const pageTitle = 'Products | Engineering Maker Lab';
@@ -17,6 +18,7 @@ const pageDescription = 'Browse beginner-friendly electronics products by catego
       description="Browse the complete Engineering Maker Lab product catalog. Use Collections when you want a shorter, interest-based path."
     />
 
+    <div class="mt-6 flex flex-wrap gap-3"><Button href="/kit-chooser/">Compare learning kits</Button><Button href="/search/" variant="secondary">Search the site</Button></div>
     <div class="mt-10">
       <div class="mt-6">
         <ProductGrid products={products} />

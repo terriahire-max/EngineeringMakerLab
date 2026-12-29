@@ -29,6 +29,7 @@ const errors = [];
 const values = { titles: [], descriptions: [], canonicals: [] };
 const routes = new Map();
 const redirectRoutes = new Set();
+const noIndexRoutes = new Set();
 const schemaCounts = new Map();
 
 for (const file of htmlFiles) {
@@ -43,6 +44,7 @@ for (const [route, file] of routes) {
     redirectRoutes.add(route);
     continue;
   }
+  if (/<meta\s+name="robots"\s+content="noindex(?:,follow)?"/i.test(html)) noIndexRoutes.add(route);
   const title = html.match(/<title>(.*?)<\/title>/is)?.[1]?.trim();
   const description = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1]?.trim();
   const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]*)"/i)?.[1]?.trim();
@@ -146,11 +148,11 @@ else {
 const sitemapFile = files.find((file) => /sitemap-\d+\.xml$/.test(file));
 const sitemapText = sitemapFile ? fs.readFileSync(sitemapFile, 'utf8') : '';
 const sitemapUrls = [...sitemapText.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
-const contentPageCount = htmlFiles.length - redirectRoutes.size;
+const contentPageCount = htmlFiles.length - redirectRoutes.size - noIndexRoutes.size;
 if (sitemapUrls.length !== contentPageCount) {
   errors.push(`sitemap has ${sitemapUrls.length} URLs for ${contentPageCount} indexable HTML pages`);
 }
-const canonicalSet = new Set(values.canonicals.map(([value]) => value));
+const canonicalSet = new Set(values.canonicals.filter(([, route]) => !noIndexRoutes.has(route)).map(([value]) => value));
 for (const sitemapUrl of sitemapUrls) {
   if (!canonicalSet.has(sitemapUrl)) errors.push(`sitemap URL is not a page canonical: ${sitemapUrl}`);
 }

@@ -32,7 +32,8 @@ const pageDescription = 'Explore beginner electronics, Raspberry Pi, Arduino, ro
   <section id="explore-by-interest" class="scroll-mt-24 bg-slate-50 py-16">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <SectionHeading eyebrow="Choose an area of interest" title="Explore by Interest" description="Start with what you want to make, then compare the kits, skills, and project possibilities in that collection." />
-      <div class="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">{productCollections.map((collection) => <CollectionCard collection={collection} />)}</div>
+      <div class="mt-5"><Button href="/kit-chooser/">Compare learning kits</Button></div>
+      <div class="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">{productCollections.map((collection) => <CollectionCard collection={collection} />)}</div>
     </div>
   </section>
 

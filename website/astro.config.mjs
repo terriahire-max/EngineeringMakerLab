@@ -40,6 +40,7 @@ export default defineConfig({
     '/products/accessories': '/products',
   },
   integrations: [sitemap({
+    filter: (page) => new URL(page).pathname.replace(/\/$/, "") !== "/search",
     serialize(item) {
       const pathname = new URL(item.url).pathname.replace(/\/$/, '') || '/';
       const lastmod = lastModifiedByPath.get(pathname);
