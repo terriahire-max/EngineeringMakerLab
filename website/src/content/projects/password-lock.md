@@ -14,7 +14,7 @@ featuredImage:
   height: 900
 tags: [Raspberry Pi Pico, Keypad, Servo, Security]
 featured: true
-learningPathOrder: 5
+learningPathOrder: 6
 learningGoals:
   - Scan a matrix keypad without a dedicated interface module
   - Build and compare a multi-digit input string

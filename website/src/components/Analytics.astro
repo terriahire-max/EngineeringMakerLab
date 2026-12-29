@@ -1,7 +1,7 @@
 ---
 import { siteConfig } from '../config/site';
 
-const { googleTagId } = siteConfig.integrations;
+const { googleTagId, affiliateClickTracking } = siteConfig.integrations;
 const googleTagSource = googleTagId
   ? `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(googleTagId)}`
   : undefined;
@@ -10,11 +10,31 @@ const googleTagSource = googleTagId
 {googleTagId && googleTagSource && (
   <>
     <script is:inline async src={googleTagSource}></script>
-    <script is:inline define:vars={{ googleTagId }}>
+    <script is:inline define:vars={{ googleTagId, affiliateClickTracking }}>
       window.dataLayer = window.dataLayer || [];
       function gtag() { window.dataLayer.push(arguments); }
       gtag('js', new Date());
       gtag('config', googleTagId);
+
+      // Disabled by default. Do not include the merchant URL, referral parameter,
+      // checkout information or other visitor identifiers in the event.
+      if (affiliateClickTracking) {
+        const trackAffiliateClick = (event) => {
+          if (event.type === 'auxclick' && event.button !== 1) return;
+          const link = event.target instanceof Element
+            ? event.target.closest('a[data-affiliate-product][data-affiliate-vendor][data-affiliate-placement]')
+            : null;
+          if (!link) return;
+          gtag('event', 'affiliate_outbound_click', {
+            product_id: link.getAttribute('data-affiliate-product'),
+            merchant: link.getAttribute('data-affiliate-vendor'),
+            placement: link.getAttribute('data-affiliate-placement'),
+            page_path: location.pathname,
+          });
+        };
+        document.addEventListener('click', trackAffiliateClick);
+        document.addEventListener('auxclick', trackAffiliateClick);
+      }
     </script>
   </>
 )}

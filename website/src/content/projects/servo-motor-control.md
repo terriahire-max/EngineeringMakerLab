@@ -14,7 +14,7 @@ featuredImage:
   height: 900
 tags: [Raspberry Pi Pico, PWM, Servo, Motion]
 featured: true
-learningPathOrder: 3
+learningPathOrder: 4
 learningGoals:
   - Understand pulse width control for hobby servos
   - Generate PWM with MicroPython

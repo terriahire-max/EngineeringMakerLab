@@ -8,6 +8,7 @@ export const siteConfig = {
   url: optionalEnv(import.meta.env.PUBLIC_SITE_URL) ?? 'https://engineeringmakerlab.example',
   integrations: {
     googleTagId: optionalEnv(import.meta.env.PUBLIC_GOOGLE_TAG_ID),
+    affiliateClickTracking: optionalEnv(import.meta.env.PUBLIC_AFFILIATE_CLICK_TRACKING) === 'true',
     googleSiteVerification: optionalEnv(import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION),
   },
 } as const;

@@ -29,7 +29,7 @@ const hasRetailers = hasActiveAffiliateLinks(product.affiliateLinks);
         ))}
       </div>
       {hasRetailers && <div class="mt-7 max-w-xl">
-        <BuyButtons links={product.affiliateLinks} />
+        <BuyButtons links={product.affiliateLinks} productId={product.id} placement="featured-product" inverse={true} />
       </div>}
       {hasRetailers && <a href="/affiliate-disclosure" class="mt-4 inline-block text-xs text-slate-400 underline decoration-slate-600 underline-offset-4 hover:text-white">Affiliate disclosure</a>}
     </div>

@@ -9,7 +9,7 @@ interface Props {
   nextPlannedProject?: string;
 }
 const { previousProject, nextProject, nextPlannedProject } = Astro.props;
-const showPlanned = Boolean(nextPlannedProject);
+const showPlanned = !nextProject && Boolean(nextPlannedProject);
 ---
 
 <section aria-labelledby="project-complete-title" class="relative overflow-hidden rounded-[var(--radius-card)] bg-blue-700 p-7 text-white shadow-[var(--shadow-elevated)] sm:p-9">

@@ -4,8 +4,9 @@ import PageLayout from '../../../layouts/PageLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import BuyButtons from '../../../components/BuyButtons.astro';
 import Icon from '../../../components/design-system/Icon.astro';
-import { getProductCtaLabel, products, type Product } from '../../../data/products';
+import { products, type Product } from '../../../data/products';
 import { collectionById } from '../../../data/collections';
+import { productPurchaseGuidance } from '../../../data/productPurchaseGuidance';
 import type { BreadcrumbItem } from '../../../utils/seo';
 import Button from '../../../components/design-system/Button.astro';
 
@@ -16,6 +17,7 @@ export const getStaticPaths = (() => {
 interface Props { product: Product; }
 const { product } = Astro.props;
 const collection = collectionById.get(product.primaryCollection);
+const purchaseGuidance = productPurchaseGuidance[product.id];
 const breadcrumbs: BreadcrumbItem[] = [{ label: 'Home', href: '/' }, { label: 'Collections', href: '/collections' }, ...(collection ? [{ label: collection.name, href: `/collections/${collection.id}` }] : []), { label: product.name }];
 ---
 
@@ -27,11 +29,16 @@ const breadcrumbs: BreadcrumbItem[] = [{ label: 'Home', href: '/' }, { label: 'C
       <h1 class="heading-display mt-3 max-w-4xl">{product.name}</h1>
       <p class="mt-5 max-w-3xl text-lg leading-8 text-slate-600">{product.shortDescription}</p>
       <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-        <div class="w-full sm:w-auto"><BuyButtons links={product.affiliateLinks} preferredVendor="SunFounder" buttonLabel={getProductCtaLabel(product)} activeOnly={true} /></div>
+        <div class="w-full sm:w-auto"><BuyButtons links={product.affiliateLinks} productId={product.id} placement="product-detail" preferredVendor="SunFounder" /></div>
         {product.documentationUrl && <Button href={product.documentationUrl} target="_blank" rel="noopener noreferrer" variant="secondary" class="w-full sm:w-auto" ariaLabel={`Open the official documentation for ${product.name} (opens in a new tab)`}>View Official Documentation</Button>}
       </div>
-      <p class="mt-4 text-xs leading-5 text-slate-500">Affiliate link: Engineering Maker Lab may earn a commission at no additional cost to you.</p>
     </header>
+    {purchaseGuidance && <section aria-labelledby="purchase-checklist" class="mt-8 rounded-2xl border border-blue-100 bg-blue-50 p-6">
+      <h2 id="purchase-checklist" class="text-xl font-black text-slate-900">Before you buy</h2>
+      <ul class="mt-4 space-y-3 text-sm leading-6 text-slate-700">
+        {purchaseGuidance.map((item) => <li class="flex gap-2"><Icon name="check" size={17} class="mt-1 shrink-0 text-blue-700" />{item}</li>)}
+      </ul>
+    </section>}
     <div class="mt-10 grid gap-6 md:grid-cols-2">
       <section aria-labelledby="selling-points" class="rounded-2xl border border-slate-200 p-6"><h2 id="selling-points" class="text-2xl font-black text-slate-900">Learning Value</h2><ul class="mt-4 space-y-3">{(product.sellingPoints ?? []).map((point) => <li class="flex gap-2 text-sm leading-6 text-slate-700"><Icon name="check" size={17} class="mt-1 shrink-0 text-blue-700" />{point}</li>)}</ul></section>
       <section aria-labelledby="project-ideas" class="rounded-2xl border border-slate-200 p-6"><h2 id="project-ideas" class="text-2xl font-black text-slate-900">Projects and Learning Possibilities</h2><ul class="mt-4 space-y-3">{(product.highlightedProjects ?? []).map((project) => <li class="flex gap-2 text-sm leading-6 text-slate-700"><Icon name="arrow-right" size={17} class="mt-1 shrink-0 text-blue-700" />{project}</li>)}</ul></section>

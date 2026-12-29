@@ -11,8 +11,15 @@ import Button from '../components/design-system/Button.astro';
 import WhyTrust from '../components/WhyTrust.astro';
 import { getCollection } from 'astro:content';
 
-const thalesKit = productById.get('sunfounder-thales-pico-starter-kit');
-if (!thalesKit) throw new Error('The Thales starter kit product entry is missing.');
+const priorityProducts = [
+  'sunfounder-esp32-ultimate-starter-kit',
+  'sunfounder-picar-x',
+  'sunfounder-ai-fusion-lab-kit',
+].map((id) => {
+  const product = productById.get(id);
+  if (!product) throw new Error(`Home references unknown product: ${id}`);
+  return product;
+});
 const featuredProject = (await getCollection('projects')).find((project) => project.id === 'blink-led');
 
 const pageTitle = 'Beginner Electronics, Robotics and AI Kits | Engineering Maker Lab';
@@ -31,8 +38,16 @@ const pageDescription = 'Explore beginner electronics, Raspberry Pi, Arduino, ro
 
   <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
     <SectionHeading eyebrow="How the site helps" title="Choose, verify, then build" description="Browse a collection, compare concise product pages, use the manufacturer documentation for technical instructions, and explore a focused project when you are ready." />
-    <div class="mt-10 grid gap-6 lg:grid-cols-2">
-      <div><ProductCard product={thalesKit} /></div>
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+      {priorityProducts.map((product) => <ProductCard product={product} />)}
+    </div>
+    <p class="mt-4 text-sm leading-6 text-slate-600">Compare platform compatibility and required parts before choosing a product. Prices and availability may change; check the manufacturer for the current listing.</p>
+    <div class="mt-8 grid gap-6 lg:grid-cols-2">
+      <div class="surface-card p-6">
+        <h3 class="text-xl font-bold text-slate-900">Start with a Pico you already own</h3>
+        <p class="mt-3 text-sm leading-6 text-slate-600">Use our step-by-step Pico path to learn LEDs, buttons, sensors and motion with compatible parts.</p>
+        <div class="mt-5"><Button href="/start-here" variant="secondary">Start learning</Button></div>
+      </div>
       {featuredProject && <ProjectCard title={featuredProject.data.title} description={featuredProject.data.description} tag={featuredProject.data.difficulty} href={`/projects/${featuredProject.id}`} />}
     </div>
     <div class="mt-8 flex flex-wrap gap-3"><Button href="/products" variant="secondary">View all products</Button><Button href="/projects" variant="secondary">View all projects</Button></div>

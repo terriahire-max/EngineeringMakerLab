@@ -10,12 +10,10 @@ export const getStaticPaths = (async () => {
   const projects = await getCollection('projects');
   const learningPath = sortProjectsByLearningPath(projects);
   const learningPathIds = new Set(learningPath.map((entry) => entry.id));
-  const navigationProjects = [
-    ...learningPath,
-    ...projects.filter((entry) => !learningPathIds.has(entry.id)).sort((a, b) => a.data.title.localeCompare(b.data.title)),
-  ];
+  const extraProjects = projects.filter((entry) => !learningPathIds.has(entry.id)).sort((a, b) => a.data.title.localeCompare(b.data.title));
 
   return projects.map((project) => {
+    const navigationProjects = learningPathIds.has(project.id) ? learningPath : extraProjects;
     const pathIndex = navigationProjects.findIndex((entry) => entry.id === project.id);
     const previousProject = pathIndex > 0 ? navigationProjects[pathIndex - 1] : undefined;
     const nextProject = pathIndex >= 0 ? navigationProjects[pathIndex + 1] : undefined;

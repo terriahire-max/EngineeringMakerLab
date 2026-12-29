@@ -14,7 +14,7 @@ featuredImage:
   height: 900
 tags: [Raspberry Pi Pico, Ultrasonic, Sensors, Timing]
 featured: true
-learningPathOrder: 4
+learningPathOrder: 5
 learningGoals:
   - Trigger and time a digital sensor pulse
   - Convert pulse duration into distance

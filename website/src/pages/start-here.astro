@@ -1,10 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import PageLayout from '../layouts/PageLayout.astro';
-import FeaturedProduct from '../components/FeaturedProduct.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import TutorialCard from '../components/TutorialCard.astro';
-import { productById } from '../data/products';
 import Button from '../components/design-system/Button.astro';
 import Icon from '../components/design-system/Icon.astro';
 import DifficultyBadge from '../components/DifficultyBadge.astro';
@@ -16,11 +14,10 @@ const projectEntries = await getCollection('projects');
 const tutorialEntries = await getCollection('tutorials');
 const learningProjects = sortProjectsByLearningPath(projectEntries);
 const learningTutorials = sortTutorialsByLearningPath(tutorialEntries);
-const starterKit = productById.get('sunfounder-raspberry-pi-pico-ultimate-starter-kit');
-if (!starterKit) throw new Error('Start Here references a missing starter kit.');
+const buildCount = learningProjects.length;
 
 const pageTitle = 'Start Here | Engineering Maker Lab';
-const pageDescription = 'A simple beginner path from choosing one electronics kit to completing five practical projects.';
+const pageDescription = `A beginner Raspberry Pi Pico learning path with ${buildCount} practical projects and a guide to choosing compatible electronics parts.`;
 const beginnerAudiences = ['Middle School', 'High School', 'Adult Beginners', 'Homeschool'] as const;
 ---
 
@@ -28,16 +25,16 @@ const beginnerAudiences = ['Middle School', 'High School', 'Adult Beginners', 'H
   <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
     <div class="mx-auto max-w-3xl text-center">
       <p class="text-sm font-bold uppercase tracking-[0.2em] text-blue-700">Start Here</p>
-      <h1 class="mt-3 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">Your first five electronics builds</h1>
-      <p class="mt-5 text-lg leading-8 text-slate-600">You do not need to plan an entire workshop. Start with one capable kit, complete five projects in order, and use the tutorials whenever a new idea appears.</p>
+      <h1 class="mt-3 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">Your first {buildCount} electronics builds</h1>
+      <p class="mt-5 text-lg leading-8 text-slate-600">Start with a Raspberry Pi Pico and the parts you already own. Complete {buildCount} builds in order, using each project's parts list and the tutorials as needed. Later builds introduce additional components and skills.</p>
     </div>
 
     <div class="mx-auto mt-10 max-w-4xl"><RecommendedFor audiences={beginnerAudiences} compact={true} /></div>
 
     <section aria-labelledby="path-overview-title" class="surface-card mt-10 p-6 sm:p-8">
-      <p class="eyebrow">Five-project progression</p>
-      <h2 id="path-overview-title" class="heading-section mt-3">One kit, one clear path</h2>
-      <ol class="mt-6 grid gap-3 md:grid-cols-5">
+      <p class="eyebrow">{buildCount}-project progression</p>
+      <h2 id="path-overview-title" class="heading-section mt-3">One platform, one clear path</h2>
+      <ol class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {learningProjects.map((project, index) => (
           <li class="rounded-[var(--radius-surface)] border border-slate-200 bg-slate-50 p-4">
             <span class="text-xs font-extrabold uppercase tracking-[0.12em] text-slate-500">Stage {index + 1}</span>
@@ -52,9 +49,16 @@ const beginnerAudiences = ['Middle School', 'High School', 'Adult Beginners', 'H
       <li>
         <div class="mb-6 flex items-center gap-4">
           <span class="flex h-12 w-12 items-center justify-center rounded-full bg-blue-700 text-lg font-black text-white">1</span>
-          <div><p class="text-sm font-bold uppercase tracking-[0.15em] text-blue-700">First</p><h2 class="text-3xl font-bold text-slate-900">Buy one recommended kit</h2></div>
+          <div><p class="text-sm font-bold uppercase tracking-[0.15em] text-blue-700">First</p><h2 class="text-3xl font-bold text-slate-900">Choose your compatible parts</h2></div>
         </div>
-        <FeaturedProduct product={starterKit} />
+        <div class="surface-card p-6 sm:p-8">
+          <h3 class="text-xl font-bold text-slate-900">Already own a Pico? Start with your parts list</h3>
+          <p class="mt-3 max-w-3xl leading-7 text-slate-600">These builds use Raspberry Pi Pico and MicroPython, not Arduino or Raspberry Pi Linux boards. Begin with an LED, resistor, jumper wires and breadboard, then check the requirements of each build. If you need a kit, compare the components and check current price and availability at the manufacturer. A kit is not required if you already have compatible parts.</p>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <Button href="/collections/raspberry-pi-pico" variant="secondary">Compare Pico kits</Button>
+            <Button href="/buying-guides/best-electronics-kit-for-beginners" variant="secondary">Compare learning platforms</Button>
+          </div>
+        </div>
       </li>
 
       <li class="flex justify-center text-blue-300" aria-hidden="true"><Icon name="arrow-right" size={36} class="rotate-90" /></li>
@@ -62,9 +66,9 @@ const beginnerAudiences = ['Middle School', 'High School', 'Adult Beginners', 'H
       <li>
         <div class="mb-6 flex items-center gap-4">
           <span class="flex h-12 w-12 items-center justify-center rounded-full bg-blue-700 text-lg font-black text-white">2</span>
-          <div><p class="text-sm font-bold uppercase tracking-[0.15em] text-blue-700">Then</p><h2 class="text-3xl font-bold text-slate-900">Build five beginner projects</h2></div>
+          <div><p class="text-sm font-bold uppercase tracking-[0.15em] text-blue-700">Then</p><h2 class="text-3xl font-bold text-slate-900">Build {buildCount} projects, from beginner to advanced</h2></div>
         </div>
-        <p class="mb-7 max-w-3xl leading-7 text-slate-600">Follow these in order. Each build introduces one major idea while reusing skills and components from the previous step.</p>
+        <p class="mb-7 max-w-3xl leading-7 text-slate-600">Follow these in order. Start with GPIO and LEDs, then buttons, sequences, motion, sensor timing and a keypad-and-servo capstone. Check the listed components before each build.</p>
         <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {learningProjects.map((project, index) => (
             <div class="relative">

@@ -1,6 +1,6 @@
 ---
 import type { Product } from '../data/products';
-import { getProductCtaLabel, isActiveAffiliateLink } from '../data/products';
+import { isActiveAffiliateLink } from '../data/products';
 import { getProjectHref, projectResourceById } from '../data/projectResources';
 import PageLayout from '../layouts/PageLayout.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
@@ -31,10 +31,9 @@ const breadcrumbs: BreadcrumbItem[] = [{ label: 'Home', href: '/' }, { label: 'C
       <h1 class="mt-3 text-4xl font-black tracking-tight text-white sm:text-5xl">{product.name}</h1>
       <p class="mt-5 max-w-3xl text-lg leading-8 text-slate-300">{profile.explanation}</p>
       <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-        {activeAffiliate && <div class="w-full sm:w-auto"><BuyButtons links={product.affiliateLinks} preferredVendor="SunFounder" buttonLabel={getProductCtaLabel(product)} activeOnly={true} /></div>}
+        {activeAffiliate && <div class="w-full sm:w-auto"><BuyButtons links={product.affiliateLinks} productId={product.id} placement="pico-product" preferredVendor="SunFounder" inverse={true} /></div>}
         <Button href={profile.officialDocumentationUrl} target="_blank" rel="noopener noreferrer" variant="inverse" class="w-full sm:w-auto" ariaLabel={`Open the official ${profile.comparisonLabel} documentation (opens in a new tab)`}>View Official Documentation</Button>
       </div>
-      {activeAffiliate && <p class="mt-4 text-xs leading-5 text-slate-300">Affiliate link: Engineering Maker Lab may earn a commission at no additional cost to you.</p>}
     </header>
 
     <div class="mt-10 grid gap-6 md:grid-cols-2">

@@ -1,16 +1,19 @@
 ---
 import { isActiveAffiliateLink, type AffiliateLinks } from '../data/products';
+import { getPurchaseReviewNote } from '../data/purchaseReview';
 import Button from './design-system/Button.astro';
 
 interface Props {
   links: AffiliateLinks;
+  productId: string;
+  placement: string;
   stacked?: boolean;
   preferredVendor?: string;
-  buttonLabel?: string;
-  activeOnly?: boolean;
+  inverse?: boolean;
 }
 
-const { links, stacked = false, preferredVendor, buttonLabel } = Astro.props;
+const { links, productId, placement, stacked = false, preferredVendor, inverse = false } = Astro.props;
+const reviewNote = getPurchaseReviewNote(productId);
 const allVendors = [
   { name: 'Amazon', url: links.amazon, variant: 'conversion' as const },
   { name: 'SunFounder', url: links.sunfounder, variant: 'primary' as const },
@@ -22,19 +25,28 @@ const allVendors = [
 ];
 const preferred = preferredVendor ? allVendors.filter((vendor) => vendor.name === preferredVendor) : allVendors;
 const vendors = preferred.filter((vendor): vendor is (typeof allVendors)[number] & { url: string } => isActiveAffiliateLink(vendor.url));
+const noteClass = inverse ? 'text-slate-200' : 'text-slate-700';
 ---
 
-{vendors.length > 0 && <div class:list={['grid gap-3', stacked ? 'grid-cols-1' : 'sm:grid-cols-2']}>
-  {vendors.map((vendor) => {
-    return <Button
-      href={vendor.url}
-      rel="sponsored nofollow noopener noreferrer"
-      target="_blank"
-      ariaLabel={`${vendor.name === 'Amazon' ? 'Buy on' : 'Buy from'} ${vendor.name} (opens in a new tab)`}
-      variant={vendor.variant}
-      class="w-full"
-    >
-      {buttonLabel ?? (vendor.name === 'Amazon' ? 'Buy on Amazon' : `Buy from ${vendor.name}`)}
-    </Button>
-  })}
-</div>}
+{reviewNote ? (
+  <p class:list={['text-sm leading-6', noteClass]}>{reviewNote}</p>
+) : vendors.length > 0 && (
+  <div>
+    <p class:list={['mb-3 text-sm leading-6', noteClass]}>Affiliate disclosure: Engineering Maker Lab may earn a commission from qualifying purchases. Check current price, availability, and included parts at the retailer.</p>
+    <div class:list={['grid gap-3', stacked || vendors.length === 1 ? 'grid-cols-1' : 'sm:grid-cols-2']}>
+      {vendors.map((vendor) => (
+        <Button
+          href={vendor.url}
+          rel="sponsored nofollow noopener noreferrer"
+          target="_blank"
+          ariaLabel={`Check current price and availability at ${vendor.name} (opens in a new tab)`}
+          variant={vendor.variant}
+          class="w-full"
+          affiliateTracking={{ productId, vendor: vendor.name, placement }}
+        >
+          Check price and availability at {vendor.name}
+        </Button>
+      ))}
+    </div>
+  </div>
+)}
