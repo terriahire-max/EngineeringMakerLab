@@ -231,7 +231,7 @@ export const products: Product[] = [
     category: 'starter-kits',
     shortDescription:
       'A beginner-friendly Raspberry Pi Pico kit with a broad component selection for learning circuits, sensors, displays, and physical computing.',
-    image: { src: '/product-images/sunfounder/sunfounder-euler-pico-ultimate-kit.png', alt: 'SunFounder product photo: Raspberry Pi Pico Ultimate Starter Kit – Euler', width: 1570, height: 1573 },
+    image: { src: '/product-images/sunfounder/sunfounder-euler-pico-ultimate-kit-photo.png', alt: 'SunFounder product photo: Raspberry Pi Pico Ultimate Starter Kit – Euler', width: 1570, height: 1573 },
     level: 'Beginner',
     platform: 'Raspberry Pi Pico',
     collection: 'raspberry-pi-pico',
