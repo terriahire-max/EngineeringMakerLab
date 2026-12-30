@@ -4,17 +4,19 @@ import PageLayout from '../layouts/PageLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 
-const projects = (await getCollection('projects')).sort((a, b) => a.data.title.localeCompare(b.data.title));
+const order = { Beginner: 0, Easy: 1, Intermediate: 2, Advanced: 3 };
+const projects = (await getCollection('projects')).sort((a, b) => order[a.data.difficulty] - order[b.data.difficulty] || a.data.title.localeCompare(b.data.title));
 const pageTitle = 'Projects | Engineering Maker Lab';
 const pageDescription = 'Browse complete beginner-friendly electronics projects and practical learning paths.';
 ---
 
 <PageLayout title={pageTitle} description={pageDescription}>
   <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-    <SectionHeading headingLevel="h1" eyebrow="Projects" title="Build something real" description="Complete guides with parts, wiring guidance, working code, troubleshooting, and a clear next project." />
-    <div class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+    <SectionHeading headingLevel="h1" eyebrow="Projects" title="Build something real" description="Explore electronics, programming, robotics and computer vision builds. Each guide includes a parts list, instructions, example code and troubleshooting." />
+    <p class="mt-6 text-sm font-semibold text-slate-600">{projects.length} projects · Beginner and intermediate</p>
+    <div class="mt-4 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
       {projects.map((project) => (
-        <ProjectCard title={project.data.title} description={project.data.description} tag={project.data.difficulty} href={`/projects/${project.id}`} />
+        <ProjectCard title={project.data.title} description={project.data.description} tag={project.data.difficulty} platform={project.data.platform} href={`/projects/${project.id}`} />
       ))}
     </div>
   </section>

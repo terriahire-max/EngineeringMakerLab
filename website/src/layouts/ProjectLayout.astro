@@ -60,7 +60,9 @@ const socialImage = showOriginalVisuals && data.featuredImage.src ? { src: data.
 
       {data.teacherTip && <ProjectSection id="teacher-tip" eyebrow="Engineering insight" title="Engineering Teacher Tip"><div class="rounded-2xl border border-orange-200 bg-orange-50 p-6 leading-7 text-slate-800">{data.teacherTip}</div></ProjectSection>}
 
-      <ProjectSection id="official-guide" eyebrow="Verified resource" title="Complete Official Build Guide"><CompleteOfficialBuildGuide resource={resource} /></ProjectSection>
+      {resource.resourceVerified && resource.officialGuideUrl && <ProjectSection id="official-guide" eyebrow="Verified resource" title="Complete Official Build Guide"><CompleteOfficialBuildGuide resource={resource} /></ProjectSection>}
+      {data.officialResources && data.officialResources.length > 0 && <ProjectSection id="technical-references" eyebrow="Documentation" title="Technical References"><ul class="space-y-4">{data.officialResources.map(ref => <li><a class="font-bold text-blue-700 underline underline-offset-4" href={ref.href} target="_blank" rel="noopener noreferrer">{ref.title}</a><p class="mt-1 text-sm text-slate-600">{ref.description}</p></li>)}</ul></ProjectSection>}
+      {data.relatedBuyingGuide.href.startsWith("/products/") && <p class="text-sm text-slate-700">Already have the parts? Start with those. <a class="font-bold text-blue-700 underline underline-offset-4" href={data.relatedBuyingGuide.href}>{data.relatedBuyingGuide.title}</a> if you need compatible equipment.</p>}
 
       {showOriginalVisuals && data.visuals?.breadboard && <ProjectSection id="breadboard" eyebrow="Wiring" title="Breadboard Wiring"><ProjectVisual {...data.visuals.breadboard} caption="Original breadboard wiring layout" /></ProjectSection>}
 

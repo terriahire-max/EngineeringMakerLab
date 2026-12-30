@@ -7,13 +7,14 @@ interface Props {
   description: string;
   tag: string;
   href: string;
+  platform?: string;
 }
 
-const { title, description, tag, href } = Astro.props;
+const { title, description, tag, href, platform } = Astro.props;
 ---
 
 <article class="surface-card surface-card--interactive p-6">
-  <DifficultyBadge level={tag} />
+  <div class="flex flex-wrap items-center gap-2"><DifficultyBadge level={tag} />{platform && <span class="text-xs font-semibold text-slate-600">{platform}</span>}</div>
   <h3 class="mt-4 text-xl font-semibold text-slate-900">
     <a href={href} class="transition hover:text-blue-700">{title}</a>
   </h3>

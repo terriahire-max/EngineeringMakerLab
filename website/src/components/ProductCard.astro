@@ -1,4 +1,6 @@
 ---
+import ProductPhoto from './ProductPhoto.astro';
+import { collectionById } from '../data/collections';
 import DifficultyBadge from './DifficultyBadge.astro';
 import Button from './design-system/Button.astro';
 import Icon from './design-system/Icon.astro';
@@ -10,17 +12,18 @@ interface Props {
 
 const { product } = Astro.props;
 const detailUrl = getProductPath(product);
+const primary = collectionById.get(product.primaryCollection)?.name ?? product.primaryCollection;
+const additional = product.collections.filter(id => id !== product.primaryCollection).map(id => collectionById.get(id)?.name ?? id);
 ---
 
 <article class="surface-card surface-card--interactive flex h-full flex-col overflow-hidden">
-  <div class="aspect-[4/3] overflow-hidden border-b border-slate-100 bg-slate-50">
-    <img src={product.image.src} alt={product.image.alt} class="h-full w-full object-cover" width="800" height="600" loading="lazy" decoding="async" />
-  </div>
+  <div class="border-b border-slate-100"><ProductPhoto product={product} /></div>
   <div class="flex flex-1 flex-col p-6">
     <div class="flex items-start justify-between gap-4">
-      <p class="text-xs font-bold uppercase tracking-[0.14em] text-blue-700">{product.platform}</p>
+      <p class="text-xs font-bold uppercase tracking-[0.1em] text-blue-700">{primary}</p>
       <DifficultyBadge level={product.level} />
     </div>
+    {additional.length > 0 && <p class="mt-2 text-xs text-slate-600">Also in: {additional.join(", ")}</p>}
     <h3 class="mt-3 text-xl font-bold leading-7 text-slate-900"><a href={detailUrl} class="rounded-md hover:text-blue-700">{product.name}</a></h3>
     <p class="mt-3 flex-1 text-sm leading-6 text-slate-600">{product.shortDescription}</p>
     <div class="mt-5"><Button href={detailUrl} variant="secondary" class="w-full" ariaLabel={`View details for ${product.name}`}>View product <Icon name="arrow-right" /></Button></div>

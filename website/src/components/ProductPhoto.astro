@@ -1,0 +1,12 @@
+---
+import type { Product } from '../data/products';
+interface Props { product: Product; eager?: boolean; }
+const { product, eager = false } = Astro.props;
+const official = product.image.src.startsWith('/product-images/sunfounder/');
+---
+<figure class="overflow-hidden rounded-xl bg-white text-slate-600">
+  <div class="flex aspect-[4/3] items-center justify-center overflow-hidden bg-white">
+    {official ? <img src={product.image.src} alt={product.image.alt} width={product.image.width} height={product.image.height} class="h-full w-full object-contain p-3" fetchpriority={eager ? "high" : undefined} loading={eager ? 'eager' : 'lazy'} decoding="async" /> : <p class="max-w-[16rem] px-4 text-center text-sm">Photo pending model confirmation</p>}
+  </div>
+  <figcaption class="border-t border-slate-100 px-4 py-2 text-xs">{official ? 'Product photo: SunFounder' : 'Manufacturer photo not yet verified'}</figcaption>
+</figure>

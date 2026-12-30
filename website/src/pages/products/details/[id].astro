@@ -1,5 +1,6 @@
 ---
 import type { GetStaticPaths } from 'astro';
+import ProductPhoto from '../../../components/ProductPhoto.astro';
 import PageLayout from '../../../layouts/PageLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import BuyButtons from '../../../components/BuyButtons.astro';
@@ -18,15 +19,16 @@ interface Props { product: Product; }
 const { product } = Astro.props;
 const collection = collectionById.get(product.primaryCollection);
 const purchaseGuidance = productPurchaseGuidance[product.id];
-const breadcrumbs: BreadcrumbItem[] = [{ label: 'Home', href: '/' }, { label: 'Collections', href: '/collections' }, ...(collection ? [{ label: collection.name, href: `/collections/${collection.id}` }] : []), { label: product.name }];
+const breadcrumbs: BreadcrumbItem[] = [{ label: 'Home', href: '/' }, { label: 'Products', href: '/products/' }, { label: product.name }];
 ---
 
 <PageLayout title={`${product.name} | Engineering Maker Lab`} description={`${product.shortDescription} Review its learning focus, possible projects, and affiliate-link availability.`} breadcrumbs={breadcrumbs}>
   <section class="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
     <Breadcrumbs items={breadcrumbs} />
     <header class="mt-8 rounded-[var(--radius-card)] border border-slate-200 bg-white p-6 sm:p-8 lg:p-10">
-      <p class="eyebrow">{product.platform} · {product.level}</p>
+      <p class="eyebrow">{collection?.name ?? product.platform} · {product.level}</p>
       <h1 class="heading-display mt-3 max-w-4xl">{product.name}</h1>
+      <div class="mt-5 max-w-xl"><ProductPhoto product={product} eager /></div>
       <p class="mt-5 max-w-3xl text-lg leading-8 text-slate-600">{product.shortDescription}</p>
       <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <div class="w-full sm:w-auto"><BuyButtons links={product.affiliateLinks} productId={product.id} placement="product-detail" preferredVendor="SunFounder" /></div>

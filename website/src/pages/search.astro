@@ -2,17 +2,15 @@
 import { getCollection } from 'astro:content';
 import PageLayout from '../layouts/PageLayout.astro';
 import { products, getProductPath } from '../data/products';
-import { productCollections } from '../data/collections';
+import { collectionById } from '../data/collections';
 
 const [projects, tutorials, guides] = await Promise.all([
   getCollection('projects'), getCollection('tutorials'), getCollection('buyingGuides')
 ]);
-const categories = ['All', 'Learning paths', 'Products', 'Collections', 'Projects', 'Tutorials', 'Buying guides'];
+const categories = ['All', 'Learning paths', 'Products', 'Projects', 'Tutorials', 'Buying guides'];
 const entries = [
-  { category: 'Learning paths', title: 'Choose a kit', description: 'Compare four electronics, robotics, AI and sensor kits by platform and learning goal.', href: '/kit-chooser/', keywords: 'comparison compare kit finder esp32 arduino raspberry pi' },
   { category: 'Learning paths', title: 'Start Here: Raspberry Pi Pico', description: 'Learn beginner electronics using the Pico and parts you already own.', href: '/start-here/', keywords: 'beginner circuit micropython first electronics' },
-  ...products.map((p) => ({ category: 'Products', title: p.name, description: p.shortDescription, href: getProductPath(p) + '/', keywords: [p.brand, p.platform, p.level, ...p.tags].join(' ') })),
-  ...productCollections.map((c) => ({ category: 'Collections', title: c.name, description: c.description, href: `/collections/${c.id}/`, keywords: [...c.skills, ...c.builds].join(' ') })),
+  ...products.map((p) => ({ category: 'Products', title: p.name, description: p.shortDescription, href: getProductPath(p) + '/', keywords: [p.brand, p.platform, p.level, ...p.collections.map(id => collectionById.get(id)?.name ?? id), ...p.tags].join(' ') })),
   ...projects.map(({ id, data }) => ({ category: 'Projects', title: data.title, description: data.description, href: `/projects/${id}/`, keywords: [data.platform, data.difficulty, ...data.tags].join(' ') })),
   ...tutorials.map(({ id, data }) => ({ category: 'Tutorials', title: data.title, description: data.description, href: `/tutorials/${id}/`, keywords: [data.level, ...data.tags].join(' ') })),
   ...guides.map(({ id, data }) => ({ category: 'Buying guides', title: data.title, description: data.description, href: `/buying-guides/${id}/`, keywords: [data.audience, ...data.tags].join(' ') })),

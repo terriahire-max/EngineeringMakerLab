@@ -1,4 +1,5 @@
 ---
+import ProductPhoto from './ProductPhoto.astro';
 import BuyButtons from './BuyButtons.astro';
 import ProductBadge from './ProductBadge.astro';
 import { hasActiveAffiliateLinks, type Product } from '../data/products';
@@ -14,7 +15,7 @@ const hasRetailers = hasActiveAffiliateLinks(product.affiliateLinks);
 <article class="overflow-hidden rounded-[var(--radius-card)] bg-slate-950 text-white shadow-[var(--shadow-elevated)]">
   <div class="grid lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
     <div class="h-full min-h-72 bg-white">
-      <img src={product.image.src} alt={product.image.alt} class="h-full w-full object-cover" width="800" height="600" loading="lazy" decoding="async" />
+      <ProductPhoto product={product} />
     </div>
     <div class="p-7 sm:p-9 lg:p-12">
       <div class="flex flex-wrap items-center gap-3">

@@ -64,28 +64,28 @@ export const projectResources: ProjectResource[] = [
     status: 'published',
   },
   {
-    id: 'reaction-game', title: 'Reaction Game', slug: 'reaction-game',
+    id: 'reaction-game', title: 'Reaction Game', slug: 'reaction-game', internalPath: '/projects/reaction-game',
     officialGuideUrl: 'https://docs.sunfounder.com/projects/thales-kit/en/latest/micropython/reaction_game.html',
     officialGuideLabel: 'Open Official SunFounder Guide',
     officialGuideTitle: 'Reaction Game',
     officialGuideDescription: 'The verified Thales MicroPython lesson provides the exact wiring, schematic, code, and step-by-step build instructions.',
     resourceVerified: true,
     visualMode: 'official-guide',
-    productIds: ['sunfounder-thales-pico-starter-kit'], platform: 'Raspberry Pi Pico / MicroPython', status: 'external-only',
+    productIds: ['sunfounder-thales-pico-starter-kit'], platform: 'Raspberry Pi Pico / MicroPython', status: 'published',
   },
   {
-    id: 'colorful-light', title: 'Colorful Light', slug: 'colorful-light',
+    id: 'colorful-light', title: 'Colorful Light', slug: 'colorful-light', internalPath: '/projects/colorful-light',
     officialGuideUrl: 'https://docs.sunfounder.com/projects/thales-kit/en/latest/micropython/colorful_light.html',
     officialGuideLabel: 'Open Official SunFounder Guide',
     officialGuideTitle: 'Colorful Light',
     officialGuideDescription: 'The verified Thales MicroPython lesson provides the exact wiring, schematic, code, and step-by-step build instructions.',
     resourceVerified: true,
     visualMode: 'official-guide',
-    productIds: ['sunfounder-thales-pico-starter-kit'], platform: 'Raspberry Pi Pico / MicroPython', status: 'external-only',
+    productIds: ['sunfounder-thales-pico-starter-kit'], platform: 'Raspberry Pi Pico / MicroPython', status: 'published',
   },
   {
-    id: 'plant-monitor', title: 'Plant Monitor', slug: 'plant-monitor',
-    productIds: ['sunfounder-euler-pico-ultimate-kit'], platform: 'Raspberry Pi Pico', status: 'planned', resourceVerified: false, visualMode: 'none',
+    id: 'plant-monitor', title: 'Plant Monitor', slug: 'plant-monitor', internalPath: '/projects/plant-monitor',
+    productIds: ['sunfounder-euler-pico-ultimate-kit'], platform: 'Raspberry Pi Pico', status: 'published', resourceVerified: false, visualMode: 'none',
   },
   {
     id: 'display-experiments', title: 'Display Experiments', slug: 'display-experiments',
@@ -104,8 +104,8 @@ export const projectResources: ProjectResource[] = [
     productIds: ['sunfounder-kepler-pico-w-ultimate-kit'], platform: 'Raspberry Pi Pico W', status: 'planned', resourceVerified: false, visualMode: 'none',
   },
   {
-    id: 'wireless-control-experiments', title: 'Wireless Control Experiments', slug: 'wireless-control-experiments',
-    productIds: ['sunfounder-kepler-pico-w-ultimate-kit'], platform: 'Raspberry Pi Pico W', status: 'planned', resourceVerified: false, visualMode: 'none',
+    id: 'wireless-control-experiments', title: 'Wireless Control Experiments', slug: 'wireless-control-experiments', internalPath: '/projects/wireless-control-experiments',
+    productIds: ['sunfounder-kepler-pico-w-ultimate-kit'], platform: 'Raspberry Pi Pico W', status: 'published', resourceVerified: false, visualMode: 'none',
   },
   {
     id: 'iot-sensor-monitoring', title: 'IoT Sensor Monitoring', slug: 'iot-sensor-monitoring',
@@ -137,6 +137,10 @@ export const projectResources: ProjectResource[] = [
     id: 'password-lock', title: 'Password Lock', slug: 'password-lock', internalPath: '/projects/password-lock',
     productIds: [], platform: 'Raspberry Pi Pico', status: 'published', resourceVerified: false, visualMode: 'none',
   },
+  { id: 'arduino-dimmer', title: 'Arduino LED Dimmer', slug: 'arduino-dimmer', internalPath: '/projects/arduino-dimmer', productIds: [], platform: 'Arduino Uno R3 or R4', status: 'published', resourceVerified: false, visualMode: 'none' },
+  { id: 'esp32-light-meter', title: 'ESP32 Light Level Meter', slug: 'esp32-light-meter', internalPath: '/projects/esp32-light-meter', productIds: [], platform: 'Classic ESP32 DevKit', status: 'published', resourceVerified: false, visualMode: 'none' },
+  { id: 'camera-color-tracker', title: 'Camera Color Tracker', slug: 'camera-color-tracker', internalPath: '/projects/camera-color-tracker', productIds: [], platform: 'Raspberry Pi / OpenCV', status: 'published', resourceVerified: false, visualMode: 'none' },
+  { id: 'robot-line-tracking', title: 'PiCar-X Line Tracking Challenge', slug: 'robot-line-tracking', internalPath: '/projects/robot-line-tracking', officialGuideUrl: 'https://docs.sunfounder.com/projects/picar-x-v20/en/latest/python/python_line_track.html', officialGuideLabel: 'Open Official SunFounder Guide', officialGuideTitle: 'PiCar-X V2.0 Line Tracking', officialGuideDescription: 'Follow the matching manufacturer lesson for calibration, wiring and hardware-specific motor control. The independent code on this page is a simulator only.', productIds: [], platform: 'SunFounder PiCar-X V2.0 / Raspberry Pi', status: 'published', resourceVerified: true, visualMode: 'official-guide' },
 ];
 
 export const projectResourceById = new Map(projectResources.map((project) => [project.id, project]));

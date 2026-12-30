@@ -40,4 +40,4 @@ Our product cards below are examples matched to different learning goals, not a 
 
 ## Next step
 
-Choose one learning goal, then use [Breadboard Basics](/tutorials/breadboard-basics/) to build confidence with wiring. Explore the [Pico collection](/collections/raspberry-pi-pico/) if you want to follow our Pico projects, or use the manufacturer documentation associated with the other products below for their own platforms.
+Choose one learning goal, then use [Breadboard Basics](/tutorials/breadboard-basics/) to build confidence with wiring. Explore the [Pico products](/products/?collection=raspberry-pi-pico) if you want to follow our Pico projects, or use the manufacturer documentation associated with the other products below for their own platforms.

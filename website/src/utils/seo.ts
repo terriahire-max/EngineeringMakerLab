@@ -50,7 +50,7 @@ export function buildArticleSchema(input: ArticleSeoInput): StructuredData {
     author: {
       '@type': 'Organization',
       name: siteConfig.name,
-      url: absolutePageUrl('/about'),
+      url: absolutePageUrl('/'),
     },
     publisher: {
       '@type': 'Organization',
@@ -70,7 +70,7 @@ export function buildProductSchema(product: Product): StructuredData {
     '@type': 'Product',
     name: product.name,
     description: product.shortDescription,
-    image: [absoluteUrl(product.image.src)],
+    ...(product.image.src.startsWith('/product-images/sunfounder/') ? { image: [absoluteUrl(product.image.src)] } : {}),
     brand: {
       '@type': 'Brand',
       name: product.brand,

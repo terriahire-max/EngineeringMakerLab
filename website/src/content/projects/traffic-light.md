@@ -63,7 +63,7 @@ faq:
 relatedTutorials:
   - { title: GPIO Explained, href: /tutorials/gpio-explained }
   - { title: Breadboard Basics, href: /tutorials/breadboard-basics }
-relatedBuyingGuide: { title: Raspberry Pi Pico Collection, href: /collections/raspberry-pi-pico }
+relatedBuyingGuide: { title: Raspberry Pi Pico products, href: /products/?collection=raspberry-pi-pico }
 relatedProjects:
   - { title: Blink an LED, description: Start with one GPIO output., difficulty: Beginner, href: /projects/blink-led }
   - { title: Password Lock, description: Combine multiple inputs and outputs., difficulty: Intermediate, href: /projects/password-lock }

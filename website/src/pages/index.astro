@@ -2,24 +2,12 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import Hero from '../components/Hero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
-import ProductCard from '../components/ProductCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import CollectionCard from '../components/CollectionCard.astro';
-import { productById } from '../data/products';
 import { productCollections } from '../data/collections';
 import Button from '../components/design-system/Button.astro';
 import WhyTrust from '../components/WhyTrust.astro';
 import { getCollection } from 'astro:content';
 
-const priorityProducts = [
-  'sunfounder-esp32-ultimate-starter-kit',
-  'sunfounder-picar-x',
-  'sunfounder-ai-fusion-lab-kit',
-].map((id) => {
-  const product = productById.get(id);
-  if (!product) throw new Error(`Home references unknown product: ${id}`);
-  return product;
-});
 const featuredProject = (await getCollection('projects')).find((project) => project.id === 'blink-led');
 
 const pageTitle = 'Beginner Electronics, Robotics and AI Kits | Engineering Maker Lab';
@@ -31,17 +19,13 @@ const pageDescription = 'Explore beginner electronics, Raspberry Pi, Arduino, ro
 
   <section id="explore-by-interest" class="scroll-mt-24 bg-slate-50 py-16">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <SectionHeading eyebrow="Choose an area of interest" title="Explore by Interest" description="Start with what you want to make, then compare the kits, skills, and project possibilities in that collection." />
-      <div class="mt-5"><Button href="/kit-chooser/">Compare learning kits</Button></div>
-      <div class="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">{productCollections.map((collection) => <CollectionCard collection={collection} />)}</div>
+      <h2 class="text-3xl font-bold text-slate-900">Shop by collection</h2>
+      <div class="mt-6 flex flex-wrap gap-3">{productCollections.map((collection) => <Button href={`/products/?collection=${collection.id}`} variant="secondary">{collection.name}</Button>)}</div>
     </div>
   </section>
 
   <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-    <SectionHeading eyebrow="How the site helps" title="Choose, verify, then build" description="Browse a collection, compare concise product pages, use the manufacturer documentation for technical instructions, and explore a focused project when you are ready." />
-    <div class="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-      {priorityProducts.map((product) => <ProductCard product={product} />)}
-    </div>
+    <SectionHeading eyebrow="How the site helps" title="Choose, verify, then build" description="Filter the product catalog, compare product details, use the manufacturer documentation for technical instructions, and explore a focused project when you are ready." />
     <p class="mt-4 text-sm leading-6 text-slate-600">Compare platform compatibility and required parts before choosing a product. Prices and availability may change; check the manufacturer for the current listing.</p>
     <div class="mt-8 grid gap-6 lg:grid-cols-2">
       <div class="surface-card p-6">

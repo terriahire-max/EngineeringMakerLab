@@ -1,28 +1,75 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
-import ProductGrid from '../../components/ProductGrid.astro';
-import SectionHeading from '../../components/SectionHeading.astro';
-import Button from '../../components/design-system/Button.astro';
-import { products } from '../../data/products';
+import ProductCard from '../../components/ProductCard.astro';
+import { products, type ProductLevel } from '../../data/products';
+import { productCollections, collectionById } from '../../data/collections';
 
-const pageTitle = 'Products | Engineering Maker Lab';
-const pageDescription = 'Browse beginner-friendly electronics products by category.';
+const levels: ProductLevel[] = ['Beginner', 'Intermediate', 'Advanced'];
+const rank = (level: ProductLevel) => levels.indexOf(level);
+const ordered = [...products].sort((a,b) => rank(a.level)-rank(b.level) || a.name.localeCompare(b.name, 'en'));
+const collections = [...productCollections].sort((a,b) => a.name.localeCompare(b.name, 'en'));
 ---
-
-<PageLayout title={pageTitle} description={pageDescription}>
-  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-    <SectionHeading
-      headingLevel="h1"
-      eyebrow="Product catalog"
-      title="Tools and components for practical builds"
-      description="Browse the complete Engineering Maker Lab product catalog. Use Collections when you want a shorter, interest-based path."
-    />
-
-    <div class="mt-6 flex flex-wrap gap-3"><Button href="/kit-chooser/">Compare learning kits</Button><Button href="/search/" variant="secondary">Search the site</Button></div>
-    <div class="mt-10">
-      <div class="mt-6">
-        <ProductGrid products={products} />
+<PageLayout title="Products | Engineering Maker Lab" description="Browse SunFounder electronics, robotics and maker products by experience level and collection.">
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <h1 class="heading-display">Products</h1>
+    <p class="mt-3 max-w-3xl text-lg leading-8 text-slate-600">Find the right electronics kit, robot or accessory by collection and experience level. Each product appears once.</p>
+    <div id="catalog-controls" hidden class="mt-6 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end">
+        <div><label for="catalog-level" class="block text-sm font-bold text-slate-900">Experience level</label><select id="catalog-level" class="mt-2 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base"><option value="">All levels</option>{levels.map(level => <option value={level}>{level}</option>)}</select></div>
+        <div><label for="catalog-collection" class="block text-sm font-bold text-slate-900">Collection</label><select id="catalog-collection" class="mt-2 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base"><option value="">All collections</option>{collections.map(c => <option value={c.id}>{c.name}</option>)}</select></div>
+        <div><label for="catalog-sort" class="block text-sm font-bold text-slate-900">Sort by</label><select id="catalog-sort" class="mt-2 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base"><option value="level">Level: Beginner first</option><option value="collection">Collection: A to Z</option></select></div>
+        <button id="catalog-clear" class="button button--secondary" type="button">Clear filters</button>
       </div>
     </div>
+    <p id="catalog-count" role="status" aria-live="polite" class="mt-6 text-sm font-semibold text-slate-600">{products.length} products</p>
+    <p id="catalog-empty" hidden class="mt-4 rounded-xl bg-slate-100 p-5 text-slate-700">No products match these filters. Choose a different level or collection.</p>
+    <div id="catalog-list" class="mt-4 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      {ordered.map(product => <div data-catalog-product data-id={product.id} data-level={product.level} data-rank={rank(product.level)} data-collections={product.collections.join(',')} data-primary={collectionById.get(product.primaryCollection)?.name ?? product.primaryCollection} data-name={product.name}><ProductCard product={product} /></div>)}
+    </div>
+    <noscript><p class="mt-6 text-sm text-slate-600">All products are shown in experience-level order. Enable JavaScript to filter or change the sort order.</p></noscript>
   </section>
 </PageLayout>
+<script>
+  const controls = document.querySelector<HTMLElement>('#catalog-controls');
+  const level = document.querySelector<HTMLSelectElement>('#catalog-level');
+  const collection = document.querySelector<HTMLSelectElement>('#catalog-collection');
+  const sort = document.querySelector<HTMLSelectElement>('#catalog-sort');
+  const clear = document.querySelector<HTMLButtonElement>('#catalog-clear');
+  const list = document.querySelector<HTMLElement>('#catalog-list');
+  const count = document.querySelector<HTMLElement>('#catalog-count');
+  const empty = document.querySelector<HTMLElement>('#catalog-empty');
+  const rows = [...document.querySelectorAll<HTMLElement>('[data-catalog-product]')];
+  if (controls && level && collection && sort && clear && list && count && empty) {
+    function selectParam(select: HTMLSelectElement, value: string | null) {
+      if (value && [...select.options].some(o => o.value === value)) select.value = value;
+    }
+    const params = new URLSearchParams(location.search);
+    selectParam(level, params.get('level')); selectParam(collection, params.get('collection')); selectParam(sort, params.get('sort'));
+    const apply = () => {
+      let visible = 0;
+      rows.sort((a,b) => {
+        const byCollection = (a.dataset.primary ?? '').localeCompare(b.dataset.primary ?? '', 'en');
+        return (sort.value === 'collection' ? byCollection : 0) || Number(a.dataset.rank)-Number(b.dataset.rank) || (a.dataset.name ?? '').localeCompare(b.dataset.name ?? '', 'en');
+      });
+      for (const row of rows) {
+        row.hidden = Boolean((level.value && row.dataset.level !== level.value) || (collection.value && !row.dataset.collections?.split(',').includes(collection.value)));
+        if (!row.hidden) visible++;
+        list.append(row);
+      }
+      count.textContent = visible === rows.length ? `${visible} products` : `${visible} of ${rows.length} products`;
+      empty.hidden = visible !== 0;
+      const url = new URL(location.href);
+      for (const [key, value] of [['level', level.value], ['collection', collection.value], ['sort', sort.value === 'level' ? '' : sort.value]]) {
+        if (value) url.searchParams.set(key,value); else url.searchParams.delete(key);
+      }
+      try { history.replaceState(null, '', url); } catch { /* keep offline filters working */ }
+    };
+    controls.hidden = false;
+    for (const select of [level, collection, sort]) select.addEventListener('change', apply);
+    clear.addEventListener('click', () => { level.value=''; collection.value=''; sort.value='level'; apply(); level.focus(); });
+    apply();
+  }
+</script>
+<style>
+  [hidden] { display: none !important; }
+</style>

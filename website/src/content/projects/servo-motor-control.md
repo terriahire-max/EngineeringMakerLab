@@ -63,7 +63,7 @@ relatedTutorials:
   - { title: PWM Explained, href: /tutorials/pwm-explained }
   - { title: Servo Motors, href: /tutorials/servo-motors }
   - { title: Power Supplies, href: /tutorials/power-supplies }
-relatedBuyingGuide: { title: Raspberry Pi Pico Collection, href: /collections/raspberry-pi-pico }
+relatedBuyingGuide: { title: Raspberry Pi Pico products, href: /products/?collection=raspberry-pi-pico }
 relatedProjects:
   - { title: Password Lock, description: Use a servo as a lock actuator., difficulty: Intermediate, href: /projects/password-lock }
   - { title: Blink an LED, description: Review basic GPIO output control., difficulty: Beginner, href: /projects/blink-led }

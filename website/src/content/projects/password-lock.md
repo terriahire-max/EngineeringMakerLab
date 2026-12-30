@@ -79,7 +79,7 @@ relatedTutorials:
   - { title: GPIO Explained, href: /tutorials/gpio-explained }
   - { title: PWM Explained, href: /tutorials/pwm-explained }
   - { title: Servo Motors, href: /tutorials/servo-motors }
-relatedBuyingGuide: { title: Raspberry Pi Pico Collection, href: /collections/raspberry-pi-pico }
+relatedBuyingGuide: { title: Raspberry Pi Pico products, href: /products/?collection=raspberry-pi-pico }
 relatedProjects:
   - { title: Servo Motor Control, description: Learn the lock actuator first., difficulty: Beginner, href: /projects/servo-motor-control }
   - { title: Traffic Light, description: Practice coordinating several outputs., difficulty: Beginner, href: /projects/traffic-light }
